@@ -1,0 +1,53 @@
+
+    Course* cse3150 = new Course("CSE3150");
+    _courses.push_back(cse3150);
+
+    cse3150->addTask(
+    new Exam(
+        "CSE3150",
+        "Midterm",
+        5,
+        "10/30/2026",
+        "2:00 PM"
+        )
+    );
+
+    cse3150->addTask(
+    new Quiz(
+        "CSE3150",
+        "Quiz 5",
+        3,
+        "10/28/2026",
+        "11:59 PM"
+        )
+    );
+
+    Course* cse3000 = new Course("CSE3000");
+    _courses.push_back(cse3000);
+
+    cse3000->addTask(
+    new Assignment(
+        "CSE3000",
+        "HW 5",
+        1,
+        "10/29/2026",
+        "11:00 PM"
+        )
+    );
+
+    cse3000->addTask(
+    new Project(
+        "CSE3000",
+        "Papers",
+        2,
+        "11/18/2026",
+        "1:25 PM"
+        )
+    );
+
+    for (Course* course : _courses)
+    {
+        cout << course->printCourse();
+    }
+
+

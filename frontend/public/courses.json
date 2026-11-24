@@ -1,0 +1,65 @@
+[
+    {
+        "name": "CSE3150",
+        "tasks": [
+            {
+                "courseName": "CSE3150",
+                "date": "10/30/2026",
+                "difficulty": 5,
+                "name": "Midterm",
+                "time": "2:00 PM",
+                "type": "exam"
+            },
+            {
+                "courseName": "CSE3150",
+                "date": "10/28/2026",
+                "difficulty": 3,
+                "name": "Quiz 5",
+                "time": "11:59 PM",
+                "type": "quiz"
+            }
+        ]
+    },
+    {
+        "name": "CSE3000",
+        "tasks": [
+            {
+                "courseName": "CSE3000",
+                "date": "12/10/2026",
+                "difficulty": 8,
+                "name": "Final Project",
+                "time": "11:59 PM",
+                "type": "project"
+            },
+            {
+                "courseName": "CSE3000",
+                "date": "10/27/2026",
+                "difficulty": 2,
+                "name": "HW 7",
+                "time": "11:59 PM",
+                "type": "assignment"
+            }
+        ]
+    },
+    {
+        "name": "CSE3666",
+        "tasks": [
+            {
+                "courseName": "CSE3666",
+                "date": "11/11/2026",
+                "difficulty": 5,
+                "name": "Exam 2",
+                "time": "6:45 PM",
+                "type": "exam"
+            },
+            {
+                "courseName": "CSE3666",
+                "date": "10/29/2026",
+                "difficulty": 2,
+                "name": "Lab",
+                "time": "11:00 PM",
+                "type": "assignment"
+            }
+        ]
+    }
+]

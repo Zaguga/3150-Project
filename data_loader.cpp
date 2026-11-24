@@ -1,0 +1,115 @@
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <iostream>
+
+#include "data_loader.h"
+
+using namespace std;
+
+Course* findCourse(
+    vector<Course*>& courses,
+    string courseName)
+{
+    for (Course* course : courses)
+    {
+        if (course->getName() == courseName)
+        {
+            return course;
+        }
+    }
+
+    return nullptr;
+}
+
+void loadData(vector<Course*>& courses)
+{
+    ifstream infile("data.txt");
+    string line;
+
+    while(getline(infile, line))
+    {
+        if(line.empty())
+        {
+            continue;
+        }
+
+        stringstream ss(line);
+
+        string type;
+        string courseName;
+        string title;
+        string difficultyStr;
+        string date;
+        string time;
+
+        getline(ss, type, ',');
+        getline(ss, courseName, ',');
+        getline(ss, title, ',');
+        getline(ss, difficultyStr, ',');
+        getline(ss, date, ',');
+        getline(ss, time, ',');
+
+        int difficulty = stoi(difficultyStr);
+
+        Task* task = nullptr;
+
+        if(type == "EXAM")
+        {
+            task = new Exam(
+                courseName,
+                title,
+                difficulty,
+                date,
+                time
+            );
+        }
+        else if(type == "QUIZ")
+        {
+            task = new Quiz(
+                courseName,
+                title,
+                difficulty,
+                date,
+                time
+            );
+        }
+        else if(type == "PROJECT")
+        {
+            task = new Project(
+                courseName,
+                title,
+                difficulty,
+                date,
+                time
+            );
+        }
+        else if(type == "ASSIGNMENT")
+        {
+            task = new Assignment(
+                courseName,
+                title,
+                difficulty,
+                date,
+                time
+            );
+        }
+        else
+        {
+            continue;
+        }
+
+        Course* course =
+            findCourse(courses, courseName);
+
+        if(course == nullptr)
+        {
+            course = new Course(courseName);
+            courses.push_back(course);
+        }
+
+        course->addTask(task);
+    }
+
+    infile.close();
+}

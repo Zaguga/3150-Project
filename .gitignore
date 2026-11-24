@@ -1,0 +1,19 @@
+# executables
+*.exe
+
+# object files
+*.o
+*.obj
+
+# VS Code
+.vscode/
+
+# node modules
+frontend/node_modules/
+
+# build folders
+dist/
+build/
+
+# logs
+*.log

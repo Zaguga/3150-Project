@@ -1,0 +1,65 @@
+PROMPT
+I am building a full-stack course scheduler application and I want you to act as a senior software architect and lead developer.
+Current progress:
+Backend:
+C++
+Object-oriented design
+Classes: Course, Task (abstract), Assignment, Quiz, Exam, Project, Scheduler
+Data currently loads from a text file
+Tasks are stored inside Courses
+I added JSON serialization using nlohmann/json
+I have:
+taskToJson(Task*)
+courseToJson(Course*)
+getAllCoursesJson(vector<Course*>&)
+The backend currently outputs a complete JSON representation of all course and task data
+Example output:
+JSON
+*
+{
+"name": "CSE3150",
+"t*sks": [
+{
+"type": "E*am",
+"name": "Midterm",
+* "difficulty": 5,
+"dat*": "10/30/2026",
+"time": "*:00 PM",
+"color": "Red",
+* "courseName": "CSE3150"
+* }
+]
+}
+
+Frontend:
+React
+Vite
+JavaScript
+ESLint
+React successfully renders the JSON data
+React can fetch local JSON files
+My final vision:
+The application should allow users to:
+Create an account and log in securely.
+Save their own courses and tasks.
+Enter assignments, quizzes, exams, and projects through forms.
+Store data permanently in a database.
+Display tasks in a visually appealing calendar interface.
+Color-code tasks by type.
+Group tasks by month and date.
+Sort tasks chronologically by date and time.
+Show events under each day in date order rather than using an hourly time-block layout like Google Calendar.
+Support future features such as editing, deleting, filtering, notifications, analytics, and study recommendations.
+I want you to design a professional, scalable roadmap that a real software team would follow.
+Requirements:
+Recommend the exact technologies you would use.
+Explain why each technology is appropriate.
+Prioritize the next steps in the correct order.
+Identify which milestones should be completed before moving on to authentication and databases.
+Provide the next immediate coding task that offers the highest value for the least complexity.
+Include recommended project architecture.
+Suggest API endpoints.
+Suggest database schema.
+Suggest React component structure.
+Consider that this is currently a student project but may grow into a portfolio-quality application.
+Do not give vague advice. Provide a concrete phased implementation plan from the project's current state to a polished full-stack application.
