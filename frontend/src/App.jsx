@@ -8,7 +8,8 @@ function App() {
   useEffect(() => {
     fetch("http://localhost:18080/courses")
       .then((response) => response.json())
-      .then((data) => setCourses(data));
+      .then((data) => setCourses(data))
+      .catch((error) => console.error(error));
   }, []);
 
   const [view, setView] = useState("courses");

@@ -50,3 +50,8 @@ need 2 terminals for both the react 5173 and 18000800  one
 last wokring compiler
 
 g++ server.cpp data_loader.cpp serializer.cpp task.cpp course.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
+
+
+
+Current command
+g++ server.cpp data_loader.cpp serializer.cpp task.cpp course.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
