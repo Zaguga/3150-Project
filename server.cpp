@@ -5,6 +5,8 @@
 #include "serializer.h"
 #include "data_loader.h"
 
+#include <iostream>
+#include <fstream>
 #include <vector>
 
 using namespace std;
@@ -33,6 +35,33 @@ int main()
     ([&courses]()
     {
         return getAllCoursesJson(courses).dump(4);
+    });
+
+    CROW_ROUTE(app, "/addTask")
+    .methods("POST"_method)
+    ([&courses](const crow::request& req)
+    {
+        auto body = nlohmann::json::parse(req.body);
+
+        std::string type = body["type"];
+        std::string name = body["name"];
+        int difficulty = body["difficulty"];
+        std::string date = body["date"];
+        std::string time = body["time"];
+        std::string courseName = body["courseName"];
+
+        std::ofstream file("data.txt", std::ios::app);
+
+        file
+            << type << ","
+            << courseName << ","
+            << name << ","
+            << difficulty << ","
+            << date << ","
+            << time << ","
+            << std::endl;
+
+        return crow::response(200, "Task saved");
     });
 
     app.port(18080).run();

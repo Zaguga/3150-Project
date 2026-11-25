@@ -54,7 +54,7 @@ void loadData(vector<Course*>& courses)
 
         Task* task = nullptr;
 
-        if(type == "EXAM")
+        if(type == "exam")
         {
             task = new Exam(
                 courseName,
@@ -64,7 +64,7 @@ void loadData(vector<Course*>& courses)
                 time
             );
         }
-        else if(type == "QUIZ")
+        else if(type == "quiz")
         {
             task = new Quiz(
                 courseName,
@@ -74,7 +74,7 @@ void loadData(vector<Course*>& courses)
                 time
             );
         }
-        else if(type == "PROJECT")
+        else if(type == "project")
         {
             task = new Project(
                 courseName,
@@ -84,7 +84,7 @@ void loadData(vector<Course*>& courses)
                 time
             );
         }
-        else if(type == "ASSIGNMENT")
+        else if(type == "assignment")
         {
             task = new Assignment(
                 courseName,
