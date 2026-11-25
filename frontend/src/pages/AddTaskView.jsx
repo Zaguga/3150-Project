@@ -24,9 +24,30 @@ function AddTaskView({ courses }) {
           : course,
     };
 
-    console.log(taskData);
+    fetch("http://localhost:18080/addTask", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(taskData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `HTTP error ${response.status}`
+          );
+        }
+        return response.text();
+      })
+      .then((data) => {
+        console.log(data);
+        alert("Task submitted! Check data.txt");
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("Error submitting task");
+      });
 
-    alert("Task submitted! Check the console.");
   };
 
   return (
@@ -43,10 +64,10 @@ function AddTaskView({ courses }) {
               setTaskType(e.target.value)
             }
           >
-            <option>Assignment</option>
-            <option>Quiz</option>
-            <option>Exam</option>
-            <option>Project</option>
+            <option>assignment</option>
+            <option>quiz</option>
+            <option>exam</option>
+            <option>project</option>
           </select>
         </div>
 
