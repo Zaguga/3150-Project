@@ -1,4 +1,5 @@
 #include "crow/app.h"
+#include "crow/middlewares/cors.h"
 
 #include "course.h"
 #include "serializer.h"
@@ -14,7 +15,13 @@ int main()
 
     loadData(courses);
 
-    crow::SimpleApp app;
+    //crow::SimpleApp app;
+    crow::App<crow::CORSHandler> app;
+    auto& cors = app.get_middleware<crow::CORSHandler>();
+    cors.global()
+        .origin("http://localhost:5173")
+        .methods("GET"_method, "POST"_method)
+        .headers("Content-Type");
 
     CROW_ROUTE(app, "/")
     ([]()
