@@ -26,32 +26,15 @@ moving from frontend to backend need to switch folders:
 
 
 
-PS C:\Users\bdola\OneDrive\Desktop\3150 Project> g++ server.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
-PS C:\Users\bdola\OneDrive\Desktop\3150 Project> ./server.exe
+
+## SERVER ##
+g++ server.cpp data_loader.cpp serializer.cpp task.cpp course.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
+./server.exe
     ctrl + c to exit
 
+## FRONTEND ##
+to view frontend:
+    cd frontend
+    npm run dev
 
-new compile
-g++ server.cpp data_loader.cpp task.cpp course.cpp serializer.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
-.\server.exe
-
-need 2 terminals for both the react 5173 and 18000800  one
-
-
-
-
-
-
-
-
-
-
-
-last wokring compiler
-
-g++ server.cpp data_loader.cpp serializer.cpp task.cpp course.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
-
-
-
-Current command
-g++ server.cpp data_loader.cpp serializer.cpp task.cpp course.cpp -Ilibs/crow -IC:/msys64/ucrt64/include -o server -std=c++20 -lws2_32 -lmswsock
+- need 2 terminals for both the react 5173 and 18000800  one

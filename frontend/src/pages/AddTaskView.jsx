@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function AddTaskView({ courses }) {
+function AddTaskView({ courses, loadCourses }) {
   const [taskType, setTaskType] = useState("Assignment");
   const [taskName, setTaskName] = useState("");
   const [difficulty, setDifficulty] = useState(1);
@@ -41,7 +41,8 @@ function AddTaskView({ courses }) {
       })
       .then((data) => {
         console.log(data);
-        alert("Task submitted! Check data.txt");
+        loadCourses(); // Refresh the courses list
+        alert("Task submitted!");
       })
       .catch((error) => {
         console.error(error);

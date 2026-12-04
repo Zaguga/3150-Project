@@ -50,6 +50,44 @@ int main()
         std::string time = body["time"];
         std::string courseName = body["courseName"];
 
+        // debugging
+        std::cout << req.body << std::endl;
+        std::cout << body.dump(4) << std::endl;
+        //debugging
+
+         Task* newTask = nullptr;
+
+         if (type == "assignment") {
+            newTask = new Assignment(courseName, name, difficulty, date, time);
+         }
+         else if (type == "quiz") {
+            newTask = new Quiz(courseName, name, difficulty, date, time);
+         }
+         else if (type == "exam") {
+            newTask = new Exam(courseName, name, difficulty, date, time);
+         }
+         else if (type == "project") {
+            newTask = new Project(courseName, name, difficulty, date, time);
+         }
+         else {
+            return crow::response(400, "Invalid task type");
+         }
+
+         Course* targetCourse = nullptr;
+         for (Course* course : courses) {
+            if (course->getName() == courseName) {
+                targetCourse = course;
+                break;
+            }
+         }
+         if (targetCourse == nullptr) {
+            targetCourse = new Course(courseName);
+            courses.push_back(targetCourse);
+         }
+
+         targetCourse->addTask(newTask);
+        
+
         std::ofstream file("data.txt", std::ios::app);
 
         file

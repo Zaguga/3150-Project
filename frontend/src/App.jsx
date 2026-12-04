@@ -5,11 +5,15 @@ import AddTaskView from "./pages/AddTaskView";
 function App() {
   const [courses, setCourses] = useState([]);
 
-  useEffect(() => {
+  const loadCourses = () => {
     fetch("http://localhost:18080/courses")
       .then((response) => response.json())
       .then((data) => setCourses(data))
       .catch((error) => console.error(error));
+  };
+
+  useEffect(() => {
+    loadCourses();
   }, []);
 
   const [view, setView] = useState("courses");
@@ -31,7 +35,7 @@ function App() {
     {view === "courses" ? (
       <CourseView courses={courses} />
     ) : (
-      <AddTaskView courses={courses} />
+      <AddTaskView courses={courses} loadCourses={loadCourses} />
     )}
   </div>
 );
