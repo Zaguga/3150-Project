@@ -48,6 +48,7 @@ int main()
         int difficulty = body["difficulty"];
         std::string date = body["date"];
         std::string time = body["time"];
+        std::string endTime = body.value("endTime", ""); // optional field
         std::string courseName = body["courseName"];
 
         // debugging
@@ -85,6 +86,7 @@ int main()
             courses.push_back(targetCourse);
          }
 
+         newTask->setEndTime(endTime); // Set the end time for the task
          targetCourse->addTask(newTask);
         
 
@@ -97,6 +99,7 @@ int main()
             << difficulty << ","
             << date << ","
             << time << ","
+            << endTime << ","
             << std::endl;
 
         return crow::response(200, "Task saved");

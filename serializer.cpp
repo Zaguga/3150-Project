@@ -13,6 +13,7 @@ json taskToJson(Task* task)
         {"difficulty", task->getDifficulty()},
         {"date", task->getDate()},
         {"time", task->getTime()},
+        {"endTime", task->getEndTime()}
     };
 }
 

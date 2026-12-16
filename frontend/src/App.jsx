@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CourseView from "./pages/CourseView";
 import AddTaskView from "./pages/AddTaskView";
+import CalendarView from "./pages/CalendarView";
 
 function App() {
   const [courses, setCourses] = useState([]);
@@ -27,6 +28,12 @@ function App() {
     </button>
 
     <button
+      onClick={() => setView("calendar")}
+    >
+      Calendar
+    </button>
+
+    <button
       onClick={() => setView("addTask")}
     >
       Add Task
@@ -34,6 +41,8 @@ function App() {
 
     {view === "courses" ? (
       <CourseView courses={courses} />
+    ) : view === "calendar" ? (
+      <CalendarView courses={courses} />
     ) : (
       <AddTaskView courses={courses} loadCourses={loadCourses} />
     )}

@@ -42,6 +42,7 @@ void loadData(vector<Course*>& courses)
         string difficultyStr;
         string date;
         string time;
+        string endTime;
 
         getline(ss, type, ',');
         getline(ss, courseName, ',');
@@ -49,6 +50,7 @@ void loadData(vector<Course*>& courses)
         getline(ss, difficultyStr, ',');
         getline(ss, date, ',');
         getline(ss, time, ',');
+        getline(ss, endTime, ',');
 
         int difficulty = stoi(difficultyStr);
 
@@ -108,6 +110,7 @@ void loadData(vector<Course*>& courses)
             courses.push_back(course);
         }
 
+        task->setEndTime(endTime); // Set the end time for the task
         course->addTask(task);
     }
 
