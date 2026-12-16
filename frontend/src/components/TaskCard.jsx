@@ -21,7 +21,7 @@ function TaskCard({ task }) {
 
       <p>Date: {task.date}</p>
 
-      <p>Time: {task.time}</p>
+      <p>Time: {task.time}{task.endTime ? ` - ${task.endTime}` : ""}</p>
 
       <p>Type: {task.type}</p>
 

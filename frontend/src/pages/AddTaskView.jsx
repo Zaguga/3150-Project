@@ -6,7 +6,7 @@ function AddTaskView({ courses, loadCourses }) {
   const [difficulty, setDifficulty] = useState(1);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
-  const {endTime, setEndTime} = useState("");
+  const [endTime, setEndTime] = useState("");
   const [course, setCourse] = useState("");
   const [newCourse, setNewCourse] = useState("");
 
