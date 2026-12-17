@@ -1,53 +1,46 @@
 import { useEffect, useState } from "react";
+import { getCourses } from "./api";
 import CourseView from "./pages/CourseView";
-import AddTaskView from "./pages/AddTaskView";
 import CalendarView from "./pages/CalendarView";
+import StudyPlanView from "./pages/StudyPlanView";
+import AddTaskView from "./pages/AddTaskView";
+
+// To add a page: import it and add ONE line here. The buttons and the routing follow automatically.
+// Every page receives { courses, loadCourses }.
+const VIEWS = [
+  { key: "courses", label: "Courses", Component: CourseView },
+  { key: "calendar", label: "Calendar", Component: CalendarView },
+  { key: "studyPlan", label: "Study Plan", Component: StudyPlanView },
+  { key: "addTask", label: "Add Task", Component: AddTaskView },
+];
 
 function App() {
   const [courses, setCourses] = useState([]);
+  const [view, setView] = useState(VIEWS[0].key);
 
-  const loadCourses = () => {
-    fetch("http://localhost:18080/courses")
-      .then((response) => response.json())
-      .then((data) => setCourses(data))
+  // returns the promise so a page can wait until the new data has arrived
+  const loadCourses = () =>
+    getCourses()
+      .then(setCourses)
       .catch((error) => console.error(error));
-  };
 
   useEffect(() => {
     loadCourses();
   }, []);
 
-  const [view, setView] = useState("courses");
+  const ActiveView = VIEWS.find((v) => v.key === view).Component;
 
   return (
-  <div>
-    <button
-      onClick={() => setView("courses")}
-    >
-      Courses
-    </button>
+    <div>
+      {VIEWS.map((v) => (
+        <button key={v.key} onClick={() => setView(v.key)}>
+          {v.label}
+        </button>
+      ))}
 
-    <button
-      onClick={() => setView("calendar")}
-    >
-      Calendar
-    </button>
-
-    <button
-      onClick={() => setView("addTask")}
-    >
-      Add Task
-    </button>
-
-    {view === "courses" ? (
-      <CourseView courses={courses} />
-    ) : view === "calendar" ? (
-      <CalendarView courses={courses} />
-    ) : (
-      <AddTaskView courses={courses} loadCourses={loadCourses} />
-    )}
-  </div>
-);
+      <ActiveView courses={courses} loadCourses={loadCourses} />
+    </div>
+  );
 }
 
 export default App;

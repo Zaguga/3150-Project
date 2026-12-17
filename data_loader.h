@@ -5,5 +5,6 @@
 #include "course.h"
 
 void loadData(std::vector<Course*>& courses);
+void saveData(std::vector<Course*>& courses);   // rewrites data.txt from what is in memory
 
 #endif

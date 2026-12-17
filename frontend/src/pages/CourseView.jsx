@@ -1,6 +1,9 @@
 import TaskCard from "../components/TaskCard";
+import { useTaskEditor } from "../hooks/useTaskEditor";
 
-function CourseView({ courses }) {
+function CourseView({ courses, loadCourses }) {
+  const [openEditor, editor] = useTaskEditor(courses, loadCourses);
+
   return (
     <div>
       <h1>Course Scheduler</h1>
@@ -10,13 +13,12 @@ function CourseView({ courses }) {
           <h2>{course.name}</h2>
 
           {course.tasks.map((task) => (
-            <TaskCard
-              key={`${course.name}-${task.name}`}
-              task={task}
-            />
+            <TaskCard key={task.id} task={task} onEdit={openEditor} />
           ))}
         </div>
       ))}
+
+      {editor}
     </div>
   );
 }

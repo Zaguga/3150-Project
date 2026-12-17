@@ -13,7 +13,11 @@ json taskToJson(Task* task)
         {"difficulty", task->getDifficulty()},
         {"date", task->getDate()},
         {"time", task->getTime()},
-        {"endTime", task->getEndTime()}
+        {"endTime", task->getEndTime()},
+        {"id", task->getId()},
+        {"planned", task->isPlanned()},
+        {"buffer", task->getBuffer()},
+        {"workPattern", task->workPattern()}
     };
 }
 

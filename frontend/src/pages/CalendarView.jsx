@@ -5,54 +5,95 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import multiMonthPlugin from "@fullcalendar/multimonth";
 import interactionPlugin from "@fullcalendar/interaction";
 
-// same colors as TaskCard.jsx
-const taskColors = {
-  exam: "#e78585",
-  quiz: "#894975",
-  assignment: "#5754ab",
-  project: "#7ad89d",
-};
+import { TASK_COLORS, WORK_CARD_COLOR } from "../config/taskConfig";
+import { buildCalendarEvents } from "../utils/calendarEvents";
+import { WORK_PATTERN_LABELS } from "../utils/workPlan";
+import { formatTimeRange } from "../utils/dates";
+import { updateTask } from "../api";
+import { useTaskEditor } from "../hooks/useTaskEditor";
 
-// Turn the courses -> tasks JSON from /courses into FullCalendar events.
-// Backend dates are "YYYY-MM-DD" and times are "HH:MM" (24h).
-function toEvents(courses) {
-  return courses.flatMap((course) =>
-    course.tasks.map((task) => {
-      const start = new Date(`${task.date}T${task.time}`);
-      // show each task as a 45 min block, but never spill past midnight
-      const endOfDay = new Date(`${task.date}T23:59:59`);
-      //use the task's end time if it has a valid one after the start,
-      // otherwise default to a 1 hour block (never spilling past midnight)
-      const hasEnd = /^\d{2}:\d{2}$/.test((task.endTime || "").trim());
-      const customEnd = hasEnd ? new Date(`${task.date}T${task.endTime.trim()}`) : null;
-      const end = 
-        customEnd && customEnd > start
-          ? customEnd
-          : new Date(Math.min(start.getTime() + 60 * 60000, endOfDay.getTime()));
-      const color = taskColors[task.type] || "#888";
-      return {
-        id: `${course.name}|${task.name}|${task.date}|${task.time}`,
-        title: `${course.name}: ${task.name}`,
-        start,
-        end,
-        backgroundColor: color,
-        borderColor: color,
-        extendedProps: task,
-      };
-    })
+const LEGEND = { ...TASK_COLORS, "work plan": WORK_CARD_COLOR };
+
+// How an event looks inside the calendar. Real tasks keep FullCalendar's default look.
+// Work cards show everything: course, name, due time, due date and difficulty.
+function renderEventContent(arg) {
+  const { kind, task } = arg.event.extendedProps;
+  if (kind !== "work") return true; // true = default rendering
+
+  // the year view cells are tiny, so keep it to one line there
+  if (arg.view.type === "multiMonthYear") {
+    return <span>{`${task.courseName}: ${task.name}`}</span>;
+  }
+
+  return (
+    <div style={{ whiteSpace: "normal", lineHeight: 1.25, padding: "1px 3px", fontSize: "0.85em" }}>
+      <div style={{ fontWeight: "bold" }}>
+        {task.courseName}: {task.name}
+      </div>
+      <div>
+        Due {task.date} {formatTimeRange(task)} · Difficulty {task.difficulty}
+      </div>
+    </div>
   );
 }
 
-function CalendarView({ courses }) {
-  const [selected, setSelected] = useState(null);
-  const events = useMemo(() => toEvents(courses), [courses]);
+// the box that opens under the calendar when an event is clicked
+function EventDetails({ selected, onClose, onEdit, onRemoveWorkCard }) {
+  const { kind, task, workDate } = selected;
+  const isWork = kind === "work";
+
+  return (
+    <div style={{ border: "1px solid black", padding: "10px", marginTop: "10px" }}>
+      <button onClick={onClose} style={{ float: "right" }}>
+        ✕
+      </button>
+      <h3>{isWork ? `Work session: ${task.name}` : task.name}</h3>
+      <p>Course: {task.courseName}</p>
+      <p>Type: {task.type}</p>
+      <p>
+        {isWork ? "Due" : "When"}: {task.date}, {formatTimeRange(task)}
+      </p>
+      <p>Difficulty: {task.difficulty}</p>
+      {isWork && (
+        <p>
+          Work day: {workDate} ({task.buffer} day buffer, {WORK_PATTERN_LABELS[task.workPattern]})
+        </p>
+      )}
+
+      <button onClick={() => onEdit(task)}>{isWork ? "Edit task" : "Edit"}</button>
+      {isWork && (
+        <button onClick={() => onRemoveWorkCard(task)} style={{ marginLeft: "8px" }}>
+          Remove from calendar
+        </button>
+      )}
+    </div>
+  );
+}
+
+function CalendarView({ courses, loadCourses }) {
+  const [selected, setSelected] = useState(null); // { kind, task, workDate? }
+  const [openEditor, editor] = useTaskEditor(courses, loadCourses);
+  const events = useMemo(() => buildCalendarEvents(courses), [courses]);
+
+  const removeWorkCard = (task) =>
+    updateTask(task.id, { planned: false })
+      .then(() => {
+        setSelected(null);
+        return loadCourses();
+      })
+      .catch((error) => alert(`Could not update: ${error.message}`));
+
+  const edit = (task) => {
+    setSelected(null);
+    openEditor(task);
+  };
 
   return (
     <div style={{ padding: "10px", textAlign: "left" }}>
       {/* legend */}
       <div style={{ display: "flex", gap: "14px", marginBottom: "8px" }}>
-        {Object.entries(taskColors).map(([type, color]) => (
-          <span key={type}>
+        {Object.entries(LEGEND).map(([label, color]) => (
+          <span key={label}>
             <span
               style={{
                 display: "inline-block",
@@ -63,7 +104,7 @@ function CalendarView({ courses }) {
                 borderRadius: 2,
               }}
             />
-            {type}
+            {label}
           </span>
         ))}
       </div>
@@ -88,24 +129,20 @@ function CalendarView({ courses }) {
         scrollTime="08:00:00"
         height="auto"
         events={events}
+        eventContent={renderEventContent}
         eventClick={(info) => setSelected(info.event.extendedProps)}
       />
 
       {selected && (
-        <div style={{ border: "1px solid black", padding: "10px", marginTop: "10px" }}>
-          <button onClick={() => setSelected(null)} style={{ float: "right" }}>
-            ✕
-          </button>
-          <h3>{selected.name}</h3>
-          <p>Course: {selected.courseName}</p>
-          <p>Type: {selected.type}</p>
-          <p>
-            When : {selected.date}, {selected.time}
-            {selected.endTime ? ` - ${selected.endTime}` : ""}
-          </p>
-          <p>Difficulty: {selected.difficulty}</p>
-        </div>
+        <EventDetails
+          selected={selected}
+          onClose={() => setSelected(null)}
+          onEdit={edit}
+          onRemoveWorkCard={removeWorkCard}
+        />
       )}
+
+      {editor}
     </div>
   );
 }

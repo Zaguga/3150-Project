@@ -7,20 +7,12 @@
 
 using namespace std;
 
-Course* findCourse(
-    vector<Course*>& courses,
-    string courseName)
-{
-    for (Course* course : courses)
-    {
-        if (course->getName() == courseName)
-        {
-            return course;
-        }
-    }
-
-    return nullptr;
-}
+// ---------------------------------------------------------------------------
+// data.txt format -- one task per line, loadData() and saveData() below are the
+// ONLY two places that know it:
+//   type,course,name,difficulty,date,time,endTime,planned,
+// (endTime and planned are optional, older files without them still load)
+// ---------------------------------------------------------------------------
 
 void loadData(vector<Course*>& courses)
 {
@@ -29,6 +21,11 @@ void loadData(vector<Course*>& courses)
 
     while(getline(infile, line))
     {
+        if(!line.empty() && line.back() == '\r')
+        {
+            line.pop_back(); // file saved with Windows line endings
+        }
+
         if(line.empty())
         {
             continue;
@@ -43,6 +40,7 @@ void loadData(vector<Course*>& courses)
         string date;
         string time;
         string endTime;
+        string planned;
 
         getline(ss, type, ',');
         getline(ss, courseName, ',');
@@ -51,68 +49,52 @@ void loadData(vector<Course*>& courses)
         getline(ss, date, ',');
         getline(ss, time, ',');
         getline(ss, endTime, ',');
+        getline(ss, planned, ',');
 
-        int difficulty = stoi(difficultyStr);
+        int difficulty = 0;
 
-        Task* task = nullptr;
-
-        if(type == "exam")
+        try
         {
-            task = new Exam(
-                courseName,
-                title,
-                difficulty,
-                date,
-                time
-            );
+            difficulty = stoi(difficultyStr);
         }
-        else if(type == "quiz")
+        catch (...)
         {
-            task = new Quiz(
-                courseName,
-                title,
-                difficulty,
-                date,
-                time
-            );
-        }
-        else if(type == "project")
-        {
-            task = new Project(
-                courseName,
-                title,
-                difficulty,
-                date,
-                time
-            );
-        }
-        else if(type == "assignment")
-        {
-            task = new Assignment(
-                courseName,
-                title,
-                difficulty,
-                date,
-                time
-            );
-        }
-        else
-        {
-            continue;
+            continue; // bad line, skip it instead of crashing
         }
 
-        Course* course =
-            findCourse(courses, courseName);
+        Task* task = Task::create(type, courseName, title, difficulty, date, time);
 
-        if(course == nullptr)
+        if(task == nullptr)
         {
-            course = new Course(courseName);
-            courses.push_back(course);
+            continue; // unknown task type
         }
 
-        task->setEndTime(endTime); // Set the end time for the task
-        course->addTask(task);
+        task->setEndTime(endTime);
+        task->setPlanned(planned == "1");
+
+        getOrCreateCourse(courses, courseName)->addTask(task);
     }
 
     infile.close();
+}
+
+void saveData(vector<Course*>& courses)
+{
+    ofstream outfile("data.txt", ios::trunc);
+
+    for (Course* course : courses)
+    {
+        for (Task* task : course->getTasks())
+        {
+            outfile << task->getType() << ","
+                    << task->getCourseName() << ","
+                    << task->getName() << ","
+                    << task->getDifficulty() << ","
+                    << task->getDate() << ","
+                    << task->getTime() << ","
+                    << task->getEndTime() << ","
+                    << (task->isPlanned() ? 1 : 0) << ","
+                    << "\n";
+        }
+    }
 }
